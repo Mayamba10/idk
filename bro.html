@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Burger Image Slider</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Verdana, Geneva, Tahoma, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 6px 24px rgba(160, 82, 45, 0.18);
+            background: #fff6e0;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            transition: opacity 0.5s;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+
+        .slider-image.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ffb347;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255, 179, 71, 0.15);
+            transition: background 0.2s;
+            z-index: 2;
+        }
+
+        .slider-btn:active {
+            background: #d2691e;
+        }
+
+        .slider-btn.left {
+            left: 10px;
+        }
+
+        .slider-btn.right {
+            right: 10px;
+        }
+
+        .slider-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 246, 224, 0.85);
+            color: #a0522d;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 0.5rem 0;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slider-container">
+        <button class="slider-btn left" onclick="prevSlide()">&#8592;</button>
+        <button class="slider-btn right" onclick="nextSlide()">&#8594;</button>
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80"
+            alt="Classic Cheeseburger" class="slider-image active">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80"
+            alt="Bacon BBQ Burger" class="slider-image">
+        <img src="https://images.unsplash.com/photo-1464306076886-debede6a8765?auto=format&fit=crop&w=400&q=80"
+            alt="Veggie Delight Burger" class="slider-image">
+        <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80"
+            alt="Spicy Jalapeño Burger" class="slider-image">
+        <div class="slider-caption" id="slider-caption">Classic Cheeseburger</div>
+    </div>
+    <script>
+        const images = document.querySelectorAll('.slider-image');
+        const captions = [
+            "Classic Cheeseburger",
+            "Bacon BBQ Burger",
+            "Veggie Delight Burger",
+            "Spicy Jalapeño Burger"
+        ];
+        let current = 0;
+
+        function showSlide(idx) {
+            images.forEach((img, i) => {
+                img.classList.toggle('active', i === idx);
+            });
+            document.getElementById('slider-caption').textContent = captions[idx];
+        }
+
+        function prevSlide() {
+            current = (current - 1 + images.length) % images.length;
+            showSlide(current);
+        }
+
+        function nextSlide() {
+            current = (current + 1) % images.length;
+            showSlide(current);
+        }
+    </script>
+</body>
+
+</html>
